@@ -1,0 +1,16 @@
+{
+  "name": "Gummisnodd",
+  "short_name": "Gummisnodd",
+  "description": "Bollen slår i gummisnodden och fötterna ska stå in eller ut — i takt, mönster för mönster, medan snodden höjs. Klassisk skolgårdslek för barn 4–7 år.",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8f9195",
+  "theme_color": "#8f9195",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

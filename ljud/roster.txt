@@ -1,0 +1,13 @@
+# Gummisnodd — meningarna appen säger. En mening per rad, exakt som i app.js.
+In!
+Ut!
+Bollen slår i gummisnodden, då hoppar fötterna in eller ut.
+Vi hoppar vid anklarna!
+Snodden höjs! Nu vid benen.
+Högst upp, nu vid knäna!
+Vänta på bollen!
+Nu skulle vi hoppa in!
+Nu skulle vi hoppa ut!
+Oj! Nu tar vi om.
+Hela mönstret! Bra!
+Bra jobbat! Nu får du hoppa hur du vill!
