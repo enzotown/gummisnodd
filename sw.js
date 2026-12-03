@@ -1,7 +1,7 @@
 /* Gummisnodd — offline efter första besöket. */
-const CACHE = 'kotten-gummisnodd-v2';
+const CACHE = 'kotten-gummisnodd-v3';
 const ASSETS = [
-  "index.html", "app.js", "kotten.js", "sma-ljud.js", "larare.html",
+  "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
   "ljud/lines.js", "ljud/rosten.js"
 ].concat(Array.from({ length: 12 }, (_, i) => 'ljud/gummisnodd-' + String(i + 1).padStart(2, '0') + '.mp3'));
