@@ -145,8 +145,10 @@ function layout() {
   const kW = Math.max(66, Math.min(W, H) * 0.155);
   LAY.kotten = { x: Math.max(kW * 0.52 + 4, W * 0.125), y: groundY, w: kW };
 
-  LAY.btn = { x: W / 2, y: H - botPad - Math.max(34, Math.min(W, H) * 0.070) - 14,
-              r: Math.max(34, Math.min(W, H) * 0.070) };
+  const br = Math.max(34, Math.min(W, H) * 0.070);
+  const fsI = Math.max(20, Math.min(W, H) * 0.050);   // startskärmens textstorlek (som i drawIntro)
+  /* "Börja"-lappen under knappen ska få plats på skärmen */
+  LAY.btn = { x: W / 2, y: Math.min(H - botPad - br - 14, H - 8 - br * 1.02 - fsI * 1.04), r: br };
 }
 
 /* ---------- spel ---------- */
@@ -304,6 +306,8 @@ function update(dt) {
   G.confetti.forEach((c) => {
     c.vy += 60 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt;
     if (c.y > H + 20) { c.y = -20; c.x = W * (0.1 + Math.random() * 0.8); c.vy = 60 + Math.random() * 90; }
+    /* Skolappars Kotten-knapp sitter i hörnet uppe till vänster: konfettin faller förbi det */
+    if (c.y < 92 && c.x < 92) { c.x = 92; c.vx = Math.abs(c.vx); }
   });
 
   /* snodden glider upp till nästa höjd i stället för att hoppa dit */
@@ -786,7 +790,14 @@ function drawIntro() {
   const b = LAY.band;
   drawScen(false, 0);
   const fs = Math.max(20, Math.min(W, H) * 0.050);
-  const ty = Math.max(LAY.chips.y + LAY.chips.chip * 1.9, b.mid - H * 0.30);
+  let ty = Math.max(LAY.chips.y + LAY.chips.chip * 1.9, b.mid - H * 0.30);
+  /* rubriken står mellan hållarnas ben; är den bredare än glappet (telefon, stående
+     surfplatta) står den ovanför dem i stället, om det finns plats under högtalaren */
+  const glapp = (b.halfR - b.half) - b.legW * 3.1 - 12;
+  if (Math.max(measure('Gummisnodd', fs * 1.42), measure('Bollen slår, då hoppar fötterna', fs * 0.60, 600)) > glapp) {
+    const over = b.legTop - b.legW * 2.4 - 10 - fs * 0.60 * 0.6 - fs * 1.10;
+    if (over - fs * 1.42 * 0.55 > LAY.speaker.y + LAY.speaker.r + 6) ty = over;
+  }
   ctx.save();
   ctx.shadowColor = 'rgba(30,34,40,0.55)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
   text('Gummisnodd', W / 2, ty, fs * 1.42, COL.cream, 800);
