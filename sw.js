@@ -1,5 +1,5 @@
 /* Gummisnodd — offline efter första besöket. */
-const CACHE = 'kotten-gummisnodd-v3';
+const CACHE = 'kotten-gummisnodd-v4';
 const ASSETS = [
   "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
