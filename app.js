@@ -27,6 +27,10 @@ const COL = {
 const NAMN = { in: 'In!', ut: 'Ut!' };
 const SKULLE = { in: 'Nu skulle vi hoppa in!', ut: 'Nu skulle vi hoppa ut!' };
 
+/* Skolappar's snippet (index.html): each height is a round and a level, for a teacher's class mode */
+const report = (name, value) => window.skolappar?.event(name, value);
+let forstaRatt = 0;   // steps of this pattern jumped right on their first beat
+
 const RUNDOR = 3;                       // tre höjder, sedan fest
 const CFG = [
   { hojd: 0, T: 1.16, pattern: ['in', 'in', 'ut', 'in'],                   intro: 'Vi hoppar vid anklarna!' },
@@ -169,6 +173,9 @@ function startRunda(i) {
   G.miss = 0;
   G.hint = false;
   G.pattern = CFG[i].pattern;
+  forstaRatt = 0;
+  report('round_start');
+  report('level', i + 1);
   G.T = CFG[i].T;
   G.bandMal = CFG[i].hojd;
   G.sko.pos = 'ut'; G.sko.hop = 0; G.sko.hopT = 0; G.sko.vick = 0;
@@ -206,6 +213,7 @@ function utvardera() {
   G.tappar = [];
 
   if (bra) {
+    if (G.miss === 0) forstaRatt++;
     G.miss = 0;
     G.hint = false;
     G.bra = vill;
@@ -217,6 +225,7 @@ function utvardera() {
   } else {
     G.miss++;
     knuff();
+    if (G.miss >= 2 && !G.hint) report('hint');
     if (G.miss >= 2) G.hint = true;
     if (fel) {
       meddela(SKULLE[vill], 2.4);
@@ -236,6 +245,7 @@ function utvardera() {
 
 function klarMonster() {
   G.spelar = false;
+  report('round_done', Math.round(100 * forstaRatt / G.pattern.length));
   pling(); festLjud();
   konfetti(14);
   G.stars = Math.min(RUNDOR, G.stars + 1);
